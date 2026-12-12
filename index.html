@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavBus 备用网址启动器</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    background: #10141c;
+    color: #e8edf5;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+main {
+    max-width: 720px;
+    margin: 8vh auto;
+    padding: 28px;
+    background: #1a2230;
+    border: 1px solid #303c50;
+    border-radius: 16px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+p {
+    color: #b8c3d4;
+    line-height: 1.8;
+}
+
+.status {
+    margin: 22px 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: #111925;
+    border: 1px solid #35445a;
+    color: #f0c674;
+}
+
+a {
+    color: #8fc7ff;
+}
+
+small {
+    color: #8996a9;
+    line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+<main>
+    <h1>JavBus 备用网址启动器</h1>
+
+    <p>
+        这是一个独立启动入口。
+        即使 JavBus 主站无法打开，也可以通过本页面启动备用网址检测。
+    </p>
+
+    <div class="status" id="launcher-status">
+        正在等待 Tampermonkey 辅助脚本……
+    </div>
+
+    <p>
+        如果检测没有启动，请确认已经安装并启用了
+        <a href="./javbus-launcher-helper.user.js">
+            Tampermonkey 辅助脚本
+        </a>，然后刷新页面。
+    </p>
+
+    <p>
+        <small>
+            检测结果仅代表当前网络环境下的访问情况。
+            不保证发现所有备用网址，也不代表网站已经通过官方身份验证。
+        </small>
+    </p>
+</main>
+</body>
+</html>
