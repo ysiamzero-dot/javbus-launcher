@@ -1,88 +1,49 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JavBus 备用网址启动器</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 30px 16px;
-    background: #10141c;
-    color: #e8edf5;
-    font-family: Arial, "Microsoft YaHei", sans-serif;
-}
-
-main {
-    max-width: 720px;
-    margin: 8vh auto;
-    padding: 28px;
-    background: #1a2230;
-    border: 1px solid #303c50;
-    border-radius: 16px;
-}
-
-h1 {
-    font-size: 24px;
-    margin-top: 0;
-}
-
-p {
-    color: #b8c3d4;
-    line-height: 1.8;
-}
-
-.status {
-    margin: 22px 0;
-    padding: 16px;
-    border-radius: 10px;
-    background: #111925;
-    border: 1px solid #35445a;
-    color: #f0c674;
-}
-
-a {
-    color: #8fc7ff;
-}
-
-small {
-    color: #8996a9;
-    line-height: 1.7;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 16px;background:#10141c;color:#e8edf5;font-family:Arial,"Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:5vh auto;padding:26px;background:#1a2230;border:1px solid #303c50;border-radius:16px}
+h1{font-size:23px}
+p{color:#b8c3d4;line-height:1.75}
+.status,.result{padding:15px;margin:16px 0;border:1px solid #35445a;border-radius:10px;background:#111925;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{padding:11px 16px;border:0;border-radius:8px;background:#397fc4;color:white;cursor:pointer}
+button:disabled{opacity:.5}
+.result{background:#151e2b}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.domain{font-weight:bold;overflow-wrap:anywhere}
+.meta{font-size:13px;color:#aab8ca;margin-top:7px}
+a{color:#8fc7ff}
+.good{color:#8ee0a1}
+.bad{color:#ff9292}
+.warn{color:#f0c674}
+small{color:#8996a9;line-height:1.7}
 </style>
 </head>
-
 <body>
 <main>
-    <h1>JavBus 备用网址启动器</h1>
+<h1>JavBus 备用网址启动器</h1>
 
-    <p>
-        这是一个独立启动入口。
-        即使 JavBus 主站无法打开，也可以通过本页面启动备用网址检测。
-    </p>
+<p>启动器独立运行，不需要先打开 JavBus 主站。它会从公开的第三方站点清单寻找候选域名，再检测当前网络能否访问，并检查页面特征。</p>
 
-    <div class="status" id="launcher-status">
-        正在等待 Tampermonkey 辅助脚本……
-    </div>
+<div class="status" id="launcher-status">正在等待 Tampermonkey 辅助脚本……</div>
 
-    <p>
-        如果检测没有启动，请确认已经安装并启用了
-        <a href="./javbus-launcher-helper.user.js">
-            Tampermonkey 辅助脚本
-        </a>，然后刷新页面。
-    </p>
+<div class="actions">
+<button id="scan-button" disabled>重新检测</button>
+<button id="open-best" disabled>打开最快可用入口</button>
+</div>
 
-    <p>
-        <small>
-            检测结果仅代表当前网络环境下的访问情况。
-            不保证发现所有备用网址，也不代表网站已经通过官方身份验证。
-        </small>
-    </p>
+<div id="results"></div>
+
+<p><small>第三方清单只用于发现候选域名，不代表官方认证。只有通过页面特征检查的入口才会列为“匹配”。遇到要求登录、下载软件或输入个人信息的页面，请勿继续操作。</small></p>
+
+<p><small>如果检测未启动，请确认已安装并启用 <a href="./javbus-launcher-helper.user.js">Tampermonkey 辅助脚本</a>，然后刷新本页。</small></p>
 </main>
 </body>
 </html>
